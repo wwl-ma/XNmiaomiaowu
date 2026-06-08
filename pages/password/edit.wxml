@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">分类</text>
+    <picker mode="selector" range="{{categoryNames}}" bindchange="onCategoryChange" value="{{categoryIndex}}">
+      <view class="picker">{{categoryNames[categoryIndex] || '请选择分类'}}</view>
+    </picker>
+    <view class="new-cat" wx:if="{{categoryIndex === -1}}">
+      <input placeholder="输入新分类名称" value="{{newCategoryName}}" bindinput="onNewCategoryInput" />
+      <button size="mini" bindtap="createCategory">创建</button>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text class="label">名称</text>
+    <input class="input" placeholder="例如：淘宝账号" value="{{title}}" bindinput="onTitleInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">账号</text>
+    <input class="input" placeholder="账号/手机号/邮箱" value="{{account}}" bindinput="onAccountInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">密码</text>
+    <input class="input" placeholder="密码" value="{{password}}" bindinput="onPasswordInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">备注</text>
+    <textarea class="textarea" placeholder="备注信息（可选）" value="{{note}}" bindinput="onNoteInput" />
+  </view>
+  <view class="bottom-bar">
+    <button class="save-btn" bindtap="save">保存</button>
+  </view>
+</view>

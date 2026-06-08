@@ -1,0 +1,5 @@
+page {
+  background-color: #FFF9F3;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #333;
+}

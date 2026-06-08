@@ -1,0 +1,75 @@
+.compass-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #FFF9F3;
+  padding: 20px;
+}
+.compass-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ddd;
+  border-radius: 50%;
+}
+.dot-north { top: 14px; left: 50%; transform: translateX(-50%); background: #FF7A45; }
+.dot-south { bottom: 14px; left: 50%; transform: translateX(-50%); }
+.dot-east  { right: 14px; top: 50%; transform: translateY(-50%); }
+.dot-west  { left: 14px; top: 50%; transform: translateY(-50%); }
+.compass-rose {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transition: transform 0.1s ease-out;
+}
+.arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 8%;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 40px solid #FF7A45;
+  filter: drop-shadow(0 0 2px rgba(255,122,69,0.6));
+}
+.center-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #FF7A45;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.angle {
+  font-size: 36px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+.direction-text {
+  font-size: 18px;
+  color: #FF7A45;
+  font-weight: bold;
+}
+.info {
+  font-size: 13px;
+  color: #999;
+  margin-top: 20px;
+}

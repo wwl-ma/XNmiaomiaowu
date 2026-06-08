@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="form-item">
+    <input class="title-input" placeholder="标题" value="{{title}}" bindinput="onTitleInput" />
+  </view>
+  <view class="form-item">
+    <textarea class="content-input" placeholder="输入内容..." value="{{content}}" bindinput="onContentInput" auto-height />
+  </view>
+  <view class="bottom-bar">
+    <button class="save-btn" bindtap="saveMemo">保存</button>
+  </view>
+</view>

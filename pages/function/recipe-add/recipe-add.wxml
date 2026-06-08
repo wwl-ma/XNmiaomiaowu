@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="upload-box" bindtap="chooseImage">
+    <image wx:if="{{imageUrl}}" class="preview-img" src="{{imageUrl}}" mode="aspectFill" />
+    <view wx:else class="upload-placeholder"><text class="upload-icon">📷</text><text>点击上传图片</text></view>
+  </view>
+
+  <view class="form-item"><text class="label">菜名</text><input class="input" placeholder="请输入菜名" value="{{name}}" bindinput="onInput" data-field="name" /></view>
+  <view class="form-item"><text class="label">分类</text>
+    <picker mode="selector" range="{{categoryNames}}" bindchange="onCategoryChange" value="{{categoryIndex}}">
+      <view class="picker">{{categoryNames[categoryIndex] || '请选择分类'}}</view>
+    </picker>
+  </view>
+  <view class="form-item"><text class="label">简介</text><textarea class="textarea" placeholder="简单描述" value="{{description}}" bindinput="onInput" data-field="description" /></view>
+  <view class="form-item" wx:if="{{selectedCategoryType===1}}"><text class="label">门店</text>
+    <picker mode="selector" range="{{storeNames}}" bindchange="onStoreChange" value="{{storeIndex}}">
+      <view class="picker">{{storeNames[storeIndex] || '请选择门店'}}</view>
+    </picker>
+  </view>
+
+  <view class="section"><text class="section-title">配料</text>
+    <block wx:for="{{ingredients}}" wx:key="index">
+      <view class="ing-row">
+        <input class="ing-input" placeholder="名称" value="{{item.name}}" data-index="{{index}}" data-field="name" bindinput="onIngInput" />
+        <input class="ing-input" placeholder="用量" value="{{item.amount}}" data-index="{{index}}" data-field="amount" bindinput="onIngInput" />
+        <view class="del-btn" bindtap="removeIng" data-index="{{index}}">×</view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addIng">+ 添加配料</button>
+  </view>
+
+  <view class="section"><text class="section-title">步骤</text>
+    <block wx:for="{{steps}}" wx:key="index">
+      <view class="step-row">
+        <text class="step-num">{{item.stepOrder}}</text>
+        <textarea class="step-textarea" placeholder="步骤描述" value="{{item.description}}" data-index="{{index}}" bindinput="onStepInput" />
+        <view class="del-btn" bindtap="removeStep" data-index="{{index}}">×</view>
+      </view>
+    </block>
+    <button class="add-btn" bindtap="addStep">+ 添加步骤</button>
+  </view>
+
+  <view class="btn-row">
+    <button class="submit-btn" bindtap="submit">提交菜谱</button>
+  </view>
+</view>

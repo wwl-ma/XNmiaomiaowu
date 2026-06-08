@@ -1,0 +1,22 @@
+<view class="container">
+  <!-- 空状态 -->
+  <view wx:if="{{memoList.length === 0 && !loading}}" class="empty">暂无备忘录</view>
+
+  <!-- 列表 -->
+  <block wx:for="{{memoList}}" wx:key="_id">
+    <view class="memo-card" bindtap="goEdit" data-id="{{item._id}}">
+      <view class="title">{{item.title || '无标题'}}</view>
+      <view class="content-preview">{{item.content || ''}}</view>
+      <view class="time">{{item.createTime}}</view>
+      <view class="delete-btn" catchtap="deleteMemo" data-id="{{item._id}}">🗑️</view>
+    </view>
+  </block>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <!-- 新建按钮 -->
+  <view class="fab" bindtap="goAdd">
+    <text class="fab-icon">＋</text>
+  </view>
+</view>

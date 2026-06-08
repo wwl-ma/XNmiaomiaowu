@@ -1,0 +1,27 @@
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="action-bar" wx:if="{{historyList.length > 0}}">
+    <button class="clear-btn" bindtap="clearAll">清空全部历史</button>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <block wx:for="{{historyList}}" wx:key="_id">
+    <view class="card">
+      <view class="header">
+        <text class="type">{{item.type === 0 ? '🍳 家常菜' : '🍽️ 大餐'}}</text>
+        <text class="time">{{item.createTime}}</text>
+        <view class="delete-icon" catchtap="deleteRecord" data-id="{{item._id}}">🗑️</view>
+      </view>
+      <text class="remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+      <block wx:for="{{item.recipes}}" wx:key="_id" wx:for-item="r">
+        <view class="row" bindtap="goDetail" data-id="{{r._id}}">
+          <text>{{r.name}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{historyList.length === 0}}">暂无随机记录</view>
+</view>

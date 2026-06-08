@@ -1,0 +1,104 @@
+<view class="container">
+  <!-- 解锁界面 -->
+  <view wx:if="{{!unlocked}}" class="lock-screen">
+    <text class="lock-title">{{hasPassword ? '请输入解锁密码' : '设置解锁密码'}}</text>
+    <view class="pwd-box">
+      <view class="pwd-dots">
+        <view class="dot {{pwdInput.length >= 1 ? 'active' : ''}}"></view>
+        <view class="dot {{pwdInput.length >= 2 ? 'active' : ''}}"></view>
+        <view class="dot {{pwdInput.length >= 3 ? 'active' : ''}}"></view>
+        <view class="dot {{pwdInput.length >= 4 ? 'active' : ''}}"></view>
+        <view class="dot {{pwdInput.length >= 5 ? 'active' : ''}}"></view>
+        <view class="dot {{pwdInput.length >= 6 ? 'active' : ''}}"></view>
+      </view>
+      <view class="keypad">
+        <view class="key" bindtap="onKeyTap" data-key="1">1</view>
+        <view class="key" bindtap="onKeyTap" data-key="2">2</view>
+        <view class="key" bindtap="onKeyTap" data-key="3">3</view>
+        <view class="key" bindtap="onKeyTap" data-key="4">4</view>
+        <view class="key" bindtap="onKeyTap" data-key="5">5</view>
+        <view class="key" bindtap="onKeyTap" data-key="6">6</view>
+        <view class="key" bindtap="onKeyTap" data-key="7">7</view>
+        <view class="key" bindtap="onKeyTap" data-key="8">8</view>
+        <view class="key" bindtap="onKeyTap" data-key="9">9</view>
+        <!-- 0 占两个按钮宽度，退格键在右下角 -->
+        <view class="key zero" bindtap="onKeyTap" data-key="0">0</view>
+        <view class="key del" bindtap="onDeleteKey">⌫</view>
+      </view>
+    </view>
+    <view wx:if="{{errorMsg}}" class="error-msg">{{errorMsg}}</view>
+  </view>
+
+  <!-- 密码列表界面 -->
+  <view wx:else class="list-screen">
+    <!-- 顶部操作栏（小齿轮图标弹出菜单） -->
+    <view class="top-bar">
+      <text class="page-title">我的密码</text>
+      <view class="gear-btn" bindtap="toggleMenu">
+        <text class="gear-icon">⚙️</text>
+      </view>
+      <!-- 下拉菜单 -->
+      <view class="menu-popup" wx:if="{{showMenu}}">
+        <view class="menu-item" bindtap="goAdd">新增密码</view>
+        <view class="menu-item" bindtap="manageCategories">管理分类</view>
+        <view class="menu-item" bindtap="changePassword">修改密码</view>
+      </view>
+    </view>
+
+    <!-- 分类过滤栏 -->
+    <scroll-view scroll-x class="category-bar">
+      <view class="cat-item {{currentCategoryId === '' ? 'active' : ''}}" bindtap="onFilterAll" data-id="">全部</view>
+      <block wx:for="{{categories}}" wx:key="_id">
+        <view class="cat-item {{currentCategoryId === item._id ? 'active' : ''}}" bindtap="onFilterCategory" data-id="{{item._id}}">{{item.name}}</view>
+      </block>
+    </scroll-view>
+
+    <!-- 密码列表 -->
+    <block wx:for="{{passwordList}}" wx:key="_id">
+      <view class="card">
+        <view class="card-header">
+          <text class="title">{{item.title}}</text>
+          <text class="category-tag">{{item.categoryName}}</text>
+        </view>
+        <view class="account-row">
+          <text>账号：</text>
+          <text class="account-text">{{item.visibleAccount ? item.account : '●●●●●●'}}</text>
+          <text class="action-icon" bindtap="toggleAccount" data-id="{{item._id}}">👁</text>
+          <text class="action-icon" bindtap="copyAccount" data-id="{{item._id}}">📋</text>
+        </view>
+        <view class="password-row">
+          <text>密码：</text>
+          <text class="password-text">{{item.visiblePassword ? item.password : '●●●●●●'}}</text>
+          <text class="action-icon" bindtap="togglePassword" data-id="{{item._id}}">👁</text>
+          <text class="action-icon" bindtap="copyPassword" data-id="{{item._id}}">📋</text>
+        </view>
+        <text class="note" wx:if="{{item.note}}">备注：{{item.note}}</text>
+        <view class="card-footer">
+          <text bindtap="editItem" data-id="{{item._id}}">编辑</text>
+          <text bindtap="deleteItem" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{passwordList.length === 0}}" class="empty">暂无密码</view>
+  </view>
+
+  <!-- 分类管理弹窗 -->
+  <view class="modal" wx:if="{{showCategoryModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text>管理分类</text>
+        <text class="close" bindtap="closeCategoryModal">✕</text>
+      </view>
+      <view class="add-category">
+        <input placeholder="新分类名称" value="{{newCategoryName}}" bindinput="onNewCategoryInput" />
+        <button size="mini" bindtap="createCategory">新建</button>
+      </view>
+      <block wx:for="{{categories}}" wx:key="_id">
+        <view class="category-item">
+          <text>{{item.name}}</text>
+          <text bindtap="deleteCategory" data-id="{{item._id}}" class="delete-cat">删除</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

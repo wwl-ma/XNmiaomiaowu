@@ -1,0 +1,51 @@
+.container {
+  padding: 16px;
+  background: #FFF9F3;
+  min-height: 100vh;
+}
+.upload-box {
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.preview-img { width: 100%; height: 100%; border-radius: 16px; }
+.upload-placeholder { text-align: center; color: #999; }
+.upload-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+.form-item {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+}
+.label { font-size: 14px; color: #999; margin-bottom: 4px; display: block; }
+.input, .textarea { font-size: 16px; color: #333; width: 100%; }
+.textarea { min-height: 60px; }
+.picker { font-size: 16px; color: #333; }
+.section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+.section-title { font-size: 17px; font-weight: bold; margin-bottom: 10px; }
+.ing-row { display: flex; margin-bottom: 8px; }
+.ing-input { flex: 1; border: 1px solid #eee; border-radius: 8px; padding: 6px; margin-right: 8px; }
+.step-row { display: flex; align-items: flex-start; margin-bottom: 10px; }
+.step-num {
+  width: 24px; height: 24px; background: #FF7A45; color: #fff;
+  border-radius: 50%; text-align: center; line-height: 24px; font-size: 12px;
+  margin-right: 8px;
+}
+.step-textarea { flex: 1; border: 1px solid #eee; border-radius: 8px; padding: 6px; min-height: 40px; }
+.del-btn { color: #ff4d4f; font-size: 20px; padding: 0 6px; }
+.add-btn { background: #fff; color: #FF7A45; border: 1px dashed #FF7A45; border-radius: 20px; font-size: 14px; }
+.btn-row { display: flex; gap: 12px; margin-top: 10px; }
+.submit-btn {
+  flex: 1; background: #FF7A45; color: #fff; border-radius: 25px;
+  font-size: 16px; padding: 12px; border: none;
+}

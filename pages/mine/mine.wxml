@@ -1,0 +1,53 @@
+<view class="page">
+  <!-- 用户信息区 -->
+  <view class="user-card" bindtap="goEditProfile">
+    <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="avatar-placeholder"></view>
+    <view class="user-text">
+      <text class="nickname">{{userInfo.nickname || '未登录'}}</text>
+    </view>
+  </view>
+
+  <!-- 菜谱数据区 -->
+  <view class="data-section">
+    <text class="section-title">🍳 我的菜谱</text>
+    <view class="menu-grid">
+      <view class="menu-item" bindtap="goToHistory">
+        <text class="menu-icon">📜</text>
+        <text class="menu-label">历史随机</text>
+      </view>
+      <view class="menu-item" bindtap="goToMyUpload">
+        <text class="menu-icon">📤</text>
+        <text class="menu-label">我的上传</text>
+        <text class="menu-num">{{recipeCount.upload}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自选清单 -->
+  <view class="cart-section" wx:if="{{cartList.length>0}}">
+    <text class="section-title">🛒 自选清单</text>
+    <block wx:for="{{cartList}}" wx:key="id">
+      <view class="cart-item" bindtap="goRecipeDetail" data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+        <view class="cart-del" catchtap="removeCartItem" data-id="{{item.id}}">删除</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 设置区 -->
+  <view class="setting-section">
+    <view class="setting-item" bindtap="clearCache">
+      <text>清除缓存</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item">
+      <text class="version">版本号：v1.0.0</text>
+    </view>
+    <view class="setting-item" bindtap="showFirework">
+      <text class="surprise">点击有惊喜 🎉</text>
+    </view>
+  </view>
+</view>
+
+<canvas wx:if="{{fireworkVisible}}" type="2d" id="fireworkCanvas" class="firework-canvas"></canvas>

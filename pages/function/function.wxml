@@ -1,0 +1,48 @@
+<view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+<view class="nav-bar">
+  <view class="nav-title">生活助手</view>
+  <view class="nav-more" bindtap="onMoreTap">
+    <view class="dot"></view><view class="dot"></view><view class="dot"></view>
+  </view>
+</view>
+
+<view class="page-body">
+  <view class="date-card">
+    <view class="date-main">
+      <text class="date-week">{{dateInfo.week}}</text>
+      <text class="date-full">{{dateInfo.fullDate}}</text>
+    </view>
+    <text class="date-tip">心怀暖阳，认真生活 🌿</text>
+  </view>
+
+  <view class="func-grid">
+    <view class="func-card" bindtap="goToRecipeHome">
+      <view class="icon-circle icon-recipe">🍳</view>
+      <text class="func-title">菜谱</text>
+      <text class="func-sub">浏览·随机·录入</text>
+    </view>
+    <view class="func-card" bindtap="goToMenstruation">
+      <view class="icon-circle icon-period">📅</view>
+      <text class="func-title">经期记录</text>
+    </view>
+    <view class="func-card" bindtap="goToMemos">
+      <view class="icon-circle icon-memo">📝</view>
+      <text class="func-title">备忘录</text>
+    </view>
+    <view class="func-card" bindtap="goToAnniversary">
+      <view class="icon-circle icon-anniversary">🎂</view>
+      <text class="func-title">纪念日提醒</text>
+      <view wx:if="{{upcomingAnniversary}}" class="reminder">
+        <text>{{upcomingAnniversary.title}} 还有 {{upcomingAnniversary.days}}</text>
+      </view>
+    </view>
+    <view class="func-card" bindtap="goToTools">
+      <view class="icon-circle icon-tools">🔧</view>
+      <text class="func-title">小工具</text>
+    </view>
+    <view class="func-card" bindtap="goToPassword">
+      <view class="icon-circle icon-password">🔐</view>
+      <text class="func-title">密码本</text>
+    </view>
+  </view>
+</view>

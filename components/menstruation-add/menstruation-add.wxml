@@ -1,0 +1,11 @@
+<view class="popup-mask" wx:if="{{visible}}" bindtap="close">
+  <view class="popup-content" catchtap="nop">
+    <text class="popup-title">录入经期</text>
+    <view class="form-item"><text class="label">开始日期</text><picker mode="date" value="{{form.startDate}}" bindchange="onStartChange"><view class="picker">{{form.startDate || '请选择'}}</view></picker></view>
+    <view class="form-item"><text class="label">结束日期</text><picker mode="date" value="{{form.endDate}}" bindchange="onEndChange"><view class="picker">{{form.endDate || '请选择'}}</view></picker></view>
+    <view class="popup-btns">
+      <button class="btn-cancel" bindtap="close">取消</button>
+      <button class="btn-save" bindtap="save">保存</button>
+    </view>
+  </view>
+</view>

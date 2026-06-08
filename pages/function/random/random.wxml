@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="type-tabs">
+    <view class="tab {{type===0?'active':''}}" bindtap="switchType" data-type="0">🍳 家常菜</view>
+    <view class="tab {{type===1?'active':''}}" bindtap="switchType" data-type="1">🍽️ 大餐</view>
+  </view>
+  <view class="count-row">
+    <text class="label">随机数量：</text>
+    <view class="stepper">
+      <view class="step-btn" bindtap="decrease">-</view>
+      <text class="count-num">{{count}}</text>
+      <view class="step-btn" bindtap="increase">+</view>
+    </view>
+  </view>
+  <button class="random-btn" bindtap="generate">🎲 开始随机</button>
+
+  <view class="result-list" wx:if="{{resultList.length > 0}}">
+    <text class="result-title">生成结果</text>
+    <block wx:for="{{resultList}}" wx:key="_id">
+      <view class="result-card" bindtap="goDetail" data-id="{{item._id}}">
+        <image wx:if="{{item.imageUrl}}" class="result-img" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view wx:else class="result-img-placeholder"></view>
+        <view class="result-info">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-category">{{item.categoryName}}</text>
+        </view>
+        <view class="add-cart-btn" catchtap="addToTemp" data-item="{{item}}">＋ 自选</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="history-link" bindtap="goHistory">
+    <text>📜 查看历史随机记录</text>
+    <text class="arrow">></text>
+  </view>
+</view>
+<temp-cart-bar id="cartBar" />

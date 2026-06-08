@@ -1,0 +1,88 @@
+.container {
+  padding: 16px;
+  padding-bottom: 80px;
+  background: #FFF9F3;
+  min-height: 100vh;
+}
+
+.empty, .loading {
+  text-align: center;
+  margin-top: 100px;
+  color: #999;
+  font-size: 15px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-left {
+  flex: 1;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.note {
+  font-size: 13px;
+  color: #999;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.date-info {
+  font-size: 13px;
+  color: #666;
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.countdown {
+  font-size: 20px;
+  font-weight: bold;
+  color: #FF7A45;
+  margin-bottom: 8px;
+}
+
+.delete-btn {
+  font-size: 18px;
+  padding: 4px;
+  color: #999;
+}
+
+.fab {
+  position: fixed;
+  bottom: 80px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  background: #FF7A45;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(255,122,69,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.fab-icon {
+  font-size: 28px;
+  color: #fff;
+  font-weight: bold;
+}

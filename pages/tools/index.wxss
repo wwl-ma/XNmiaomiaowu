@@ -1,0 +1,29 @@
+.container {
+  padding: 24px 16px;
+  background: #FFF9F3;
+  min-height: 100vh;
+}
+.tool-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  display: flex;
+  align-items: center;
+}
+.tool-icon {
+  font-size: 36px;
+  margin-right: 20px;
+}
+.tool-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 4px;
+}
+.tool-desc {
+  font-size: 13px;
+  color: #999;
+}

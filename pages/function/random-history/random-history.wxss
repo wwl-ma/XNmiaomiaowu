@@ -1,0 +1,66 @@
+.container {
+  padding: 16px;
+  background: #FFF9F3;
+  min-height: 100vh;
+}
+
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+.clear-btn {
+  background: #ff4d4f;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 14px;
+  padding: 6px 16px;
+  border: none;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  position: relative;
+}
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.type {
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 12px;
+}
+.time {
+  font-size: 13px;
+  color: #999;
+  flex: 1;
+}
+.delete-icon {
+  padding: 4px;
+  font-size: 18px;
+}
+.remark {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid #F5F5F5;
+}
+.arrow {
+  color: #ccc;
+}
+.empty {
+  text-align: center;
+  margin-top: 60px;
+  color: #999;
+}

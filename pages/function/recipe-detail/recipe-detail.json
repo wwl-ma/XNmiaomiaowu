@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "菜谱详情",
+  "usingComponents": {
+    "temp-cart-bar": "/components/temp-cart-bar/temp-cart-bar"
+  }
+}

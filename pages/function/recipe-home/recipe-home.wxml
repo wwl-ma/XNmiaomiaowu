@@ -1,0 +1,30 @@
+<view class="container">
+  <text class="page-intro">选你所爱，吃出幸福感 🥢</text>
+  <view class="menu-list">
+    <view class="menu-card" bindtap="goToBrowse">
+      <view class="card-left"><view class="icon-circle icon-browse">📖</view></view>
+      <view class="card-mid"><text class="title">浏览菜谱</text><text class="desc">分类查看，发现美味</text></view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-card" bindtap="goToRandom">
+      <view class="card-left"><view class="icon-circle icon-random">🎲</view></view>
+      <view class="card-mid"><text class="title">随机点餐</text><text class="desc">家常或大餐，帮你决定</text></view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-card" bindtap="goToAdd">
+      <view class="card-left"><view class="icon-circle icon-add">✍️</view></view>
+      <view class="card-mid"><text class="title">录入菜谱</text><text class="desc">上传图片和步骤</text></view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-card" bindtap="goToHistory">
+      <view class="card-left"><view class="icon-circle icon-history">📜</view></view>
+      <view class="card-mid"><text class="title">历史随机记录</text><text class="desc">回顾随机结果</text></view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-card" bindtap="goToMyUpload">
+      <view class="card-left"><view class="icon-circle icon-upload">📤</view></view>
+      <view class="card-mid"><text class="title">我的上传</text><text class="desc">管理自己的菜谱</text></view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

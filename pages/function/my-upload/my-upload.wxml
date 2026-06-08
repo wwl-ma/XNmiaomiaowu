@@ -1,0 +1,14 @@
+<view class="container">
+  <block wx:for="{{recipeList}}" wx:key="_id">
+    <view class="card">
+      <image wx:if="{{item.imageUrl}}" class="img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="img-placeholder"></view>
+      <view class="info" bindtap="goDetail" data-id="{{item._id}}">
+        <text class="name">{{item.name}}</text>
+        <text class="cate">{{item.categoryName}}</text>
+      </view>
+      <view class="delete-btn" catchtap="deleteItem" data-id="{{item._id}}">🗑️</view>
+    </view>
+  </block>
+  <view class="empty" wx:if="{{recipeList.length===0}}">暂无上传</view>
+</view>

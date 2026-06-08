@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat">
+      <text class="stat-value">{{lastDuration}}天</text>
+      <text class="stat-label">上次经期</text>
+    </view>
+    <view class="stat">
+      <text class="stat-value">{{avgCycle}}天</text>
+      <text class="stat-label">平均周期</text>
+    </view>
+    <view class="stat">
+      <text class="stat-value">{{nextPeriodDate || '--'}}</text>
+      <text class="stat-label">预计下次</text>
+    </view>
+    <view class="stat">
+      <text class="stat-value">{{daysUntilNext}}天</text>
+      <text class="stat-label">距离来潮</text>
+    </view>
+  </view>
+
+  <!-- 预测不足提示 -->
+  <view class="hint" wx:if="{{historyCount < 3}}">
+    ⚠️ 记录数据不足，预测结果仅供参考
+  </view>
+
+  <!-- 月视图日历 -->
+  <view class="calendar">
+    <view class="cal-header">
+      <view class="cal-nav" bindtap="prevMonth">‹</view>
+      <text class="cal-title">{{currentYear}}年 {{currentMonth}}月</text>
+      <view class="cal-nav" bindtap="nextMonth">›</view>
+    </view>
+    <view class="cal-weekdays">
+      <text class="weekday" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="cal-grid">
+      <view class="cal-cell {{item.class}}"
+            wx:for="{{dateList}}" wx:key="date"
+            bindtap="onDateTap" data-date="{{item.date}}">
+        <text>{{item.day}}</text>
+      </view>
+    </view>
+
+    <!-- 图例 -->
+    <view class="legend">
+      <view class="legend-item">
+        <view class="legend-dot period-real"></view>
+        <text>真实经期</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot period-pred"></view>
+        <text>预测经期</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot ovulation"></view>
+        <text>排卵期</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作提示区域 -->
+  <view class="action-bar">
+    <view class="action-hint" wx:if="{{selecting}}">
+      <text>已选开始：{{selectedStartDate}}，请点击结束日期</text>
+      <button class="cancel-btn" bindtap="cancelSelect" size="mini">取消</button>
+    </view>
+    <view class="action-hint" wx:else>
+      <text>点击日期添加经期记录（选开始→再选结束）</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-btns">
+    <button class="btn-outline" bindtap="goHistory">查看历史记录</button>
+  </view>
+</view>

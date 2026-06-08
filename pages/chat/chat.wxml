@@ -1,0 +1,12 @@
+<view class="chat-container">
+  <scroll-view class="msg-list" scroll-y="true" scroll-into-view="{{scrollToView}}" scroll-top="{{scrollTop}}" enable-back-to-top>
+    <view wx:for="{{messages}}" wx:key="_id" id="msg-{{item._id}}" class="msg-item {{item.sender === myOpenid ? 'my-msg' : 'partner-msg'}}">
+      <text class="msg-content">{{item.content}}</text>
+      <text class="msg-time">{{item.createTime}}</text>
+    </view>
+  </scroll-view>
+  <view class="input-bar">
+    <input class="input" placeholder="输入消息..." value="{{inputText}}" bindinput="onInput" />
+    <button class="send-btn" bindtap="sendMsg">发送</button>
+  </view>
+</view>

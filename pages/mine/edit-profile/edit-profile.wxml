@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="avatar-section" bindtap="changeAvatar">
+    <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="avatar-placeholder">点击设置头像</view>
+    <text class="hint">点击更换头像</text>
+  </view>
+
+  <view class="form-item">
+    <text class="label">昵称</text>
+    <input class="input" placeholder="请输入昵称" value="{{nickname}}" bindinput="onInput" data-field="nickname" />
+  </view>
+
+  <view class="form-item">
+    <text class="label">个性签名</text>
+    <input class="input" placeholder="写一句话介绍一下自己" value="{{signature}}" bindinput="onInput" data-field="signature" />
+  </view>
+
+  <view class="form-item">
+    <text class="label">注册时间</text>
+    <text class="readonly-text">{{registerTime || '---'}}</text>
+  </view>
+
+  <button class="save-btn" bindtap="saveProfile">保存</button>
+</view>

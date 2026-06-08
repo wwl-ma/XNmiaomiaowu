@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "随机点餐",
+  "usingComponents": {
+    "temp-cart-bar": "/components/temp-cart-bar/temp-cart-bar"
+  }
+}

@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="tool-card" bindtap="goCalculator">
+    <text class="tool-icon">🔢</text>
+    <text class="tool-title">计算器</text>
+    <text class="tool-desc">标准计算器，加减乘除</text>
+  </view>
+  <view class="tool-card" bindtap="goCompass">
+    <text class="tool-icon">🧭</text>
+    <text class="tool-title">指南针</text>
+    <text class="tool-desc">实时方向，显示角度</text>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+.container { padding: 16px; background: #FFF9F3; min-height: 100vh; }
+.card { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+.date-range { font-size: 16px; font-weight: bold; color: #F5A9B8; margin-bottom: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.tag { background: #F5F5F5; border-radius: 12px; padding: 2px 10px; font-size: 12px; color: #666; }
+.delete-btn { text-align: right; color: #ff4d4f; font-size: 14px; }
+.empty { text-align: center; margin-top: 60px; color: #999; }

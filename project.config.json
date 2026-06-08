@@ -1,0 +1,15 @@
+{
+  "cloudfunctionRoot": "cloudfunctions/",
+  "cloudbase_environment": "cloud1-d5g5h9izecd24422a",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "appid": "wx9089f2b881345514",
+  "projectname": "life-assistant",
+  "srcMiniprogramRoot": "",
+  "compileType": "miniprogram"
+}

@@ -1,0 +1,34 @@
+<view class="calculator">
+  <view class="display">{{display}}</view>
+  <view class="keypad">
+    <view class="row">
+      <button class="key func" bindtap="onClear">C</button>
+      <button class="key func" bindtap="onDelete">⌫</button>
+      <button class="key func" bindtap="onPercent">%</button>
+      <button class="key operator" bindtap="onOperator" data-op="÷">÷</button>
+    </view>
+    <view class="row">
+      <button class="key" bindtap="onDigit" data-digit="7">7</button>
+      <button class="key" bindtap="onDigit" data-digit="8">8</button>
+      <button class="key" bindtap="onDigit" data-digit="9">9</button>
+      <button class="key operator" bindtap="onOperator" data-op="×">×</button>
+    </view>
+    <view class="row">
+      <button class="key" bindtap="onDigit" data-digit="4">4</button>
+      <button class="key" bindtap="onDigit" data-digit="5">5</button>
+      <button class="key" bindtap="onDigit" data-digit="6">6</button>
+      <button class="key operator" bindtap="onOperator" data-op="−">−</button>
+    </view>
+    <view class="row">
+      <button class="key" bindtap="onDigit" data-digit="1">1</button>
+      <button class="key" bindtap="onDigit" data-digit="2">2</button>
+      <button class="key" bindtap="onDigit" data-digit="3">3</button>
+      <button class="key operator" bindtap="onOperator" data-op="+">+</button>
+    </view>
+    <view class="row">
+      <button class="key zero" bindtap="onDigit" data-digit="0">0</button>
+      <button class="key" bindtap="onDot">.</button>
+      <button class="key equals" bindtap="onEquals">=</button>
+    </view>
+  </view>
+</view>

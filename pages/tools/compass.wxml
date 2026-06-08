@@ -1,0 +1,15 @@
+<view class="compass-page">
+  <view class="compass-container">
+    <view class="dot dot-north"></view>
+    <view class="dot dot-east"></view>
+    <view class="dot dot-south"></view>
+    <view class="dot dot-west"></view>
+    <view class="compass-rose" style="transform: rotate(-{{direction}}deg);">
+      <view class="arrow"></view>
+    </view>
+    <view class="center-dot"></view>
+  </view>
+  <view class="angle">{{Math.round(direction)}}°</view>
+  <view class="direction-text">{{dirText}}</view>
+  <text class="info">请水平放置手机以获得准确方向</text>
+</view>

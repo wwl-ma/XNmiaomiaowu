@@ -1,0 +1,7 @@
+.page { padding: 16px; background: #FFF9F3; min-height: 100vh; }
+.user-card { display: flex; align-items: center; background: #fff; border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+.avatar { width: 60px; height: 60px; border-radius: 50%; }
+.avatar-placeholder { width: 60px; height: 60px; background: #F5F5F5; border-radius: 50%; }
+.user-text { margin-left: 16px; }
+.nickname { font-size: 20px; font-weight: bold; }
+.card { background: #fff; border-radius: 16px; padding: 20px; text-align: center; color: #999; }

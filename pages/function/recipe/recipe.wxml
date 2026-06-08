@@ -1,0 +1,24 @@
+<view class="container">
+  <scroll-view scroll-x class="category-bar">
+    <view class="cat-item {{currentCategoryId===''?'active':''}}" bindtap="onCategoryTap" data-id="">全部</view>
+    <block wx:for="{{categories}}" wx:key="_id">
+      <view class="cat-item {{currentCategoryId===item._id?'active':''}}" bindtap="onCategoryTap" data-id="{{item._id}}">{{item.name}}</view>
+    </block>
+  </scroll-view>
+
+  <view class="recipe-list">
+    <block wx:for="{{recipeList}}" wx:key="_id">
+      <view class="recipe-card" bindtap="onRecipeTap" data-id="{{item._id}}">
+        <image wx:if="{{item.imageUrl}}" class="recipe-img" src="{{item.imageUrl}}" mode="aspectFill" />
+        <view wx:else class="recipe-img-placeholder"></view>
+        <view class="recipe-info">
+          <text class="recipe-name">{{item.name}}</text>
+          <text class="recipe-category">{{item.categoryName}}</text>
+        </view>
+        <view class="add-btn" catchtap="addToTemp" data-item="{{item}}">＋</view>
+      </view>
+    </block>
+    <view class="empty" wx:if="{{recipeList.length===0}}">暂无菜谱</view>
+  </view>
+</view>
+<temp-cart-bar id="cartBar" />

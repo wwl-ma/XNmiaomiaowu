@@ -1,0 +1,75 @@
+.calculator {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #FFF9F3;
+}
+
+.display {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 30px 20px;
+  font-size: 48px;
+  color: #333;
+  background: #fff;
+  border-radius: 0 0 20px 20px;
+  margin: 0 16px 10px;
+  word-break: break-all;
+}
+
+.keypad {
+  padding: 10px 10px 20px;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  margin: 0 8px;
+}
+
+.row {
+  display: flex;
+  margin-bottom: 10px;
+  gap: 8px;               /* 按钮之间增加间距 */
+  padding: 0 5px;
+}
+
+.key {
+  flex: 1;
+  height: 56px;
+  margin: 0;              /* 去掉原有 margin，改用 gap 控制间距 */
+  background: #f5f5f5;
+  border-radius: 16px;
+  font-size: 22px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.key:active {
+  background: #ddd;
+}
+
+.operator {
+  background: #FF7A45;
+  color: #fff;
+}
+
+.operator:active {
+  background: #E06630;
+}
+
+.func {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.equals {
+  background: #FF7A45;
+  color: #fff;
+}
+
+.zero {
+  flex: 2;
+}

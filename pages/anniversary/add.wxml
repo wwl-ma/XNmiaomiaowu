@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">标题</text>
+    <input class="input" placeholder="例如：妈妈生日" value="{{title}}" bindinput="onTitleInput" />
+  </view>
+
+  <!-- 阳历/阴历切换 -->
+  <view class="form-item">
+    <text class="label">日期类型</text>
+    <view class="switch-row">
+      <text class="{{calendarType === 0 ? 'active' : ''}}" bindtap="setCalendarType" data-type="0">阳历</text>
+      <text class="{{calendarType === 1 ? 'active' : ''}}" bindtap="setCalendarType" data-type="1">阴历</text>
+    </view>
+  </view>
+
+  <!-- 阳历选择器 -->
+  <view class="form-item" wx:if="{{calendarType === 0}}">
+    <text class="label">日期</text>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="picker">{{date || '请选择日期'}}</view>
+    </picker>
+  </view>
+
+  <!-- 阴历选择器 -->
+  <view class="form-item" wx:if="{{calendarType === 1}}">
+    <text class="label">阴历日期</text>
+    <!-- 出生年份（仅每年重复时显示） -->
+    <view class="lunar-row" wx:if="{{repeatYearly}}">
+      <text class="label-text">出生年份（可选）</text>
+      <picker mode="selector" range="{{birthYearList}}" value="{{birthYearIndex}}" bindchange="onBirthYearChange">
+        <view class="picker">{{birthYearList[birthYearIndex]}}年</view>
+      </picker>
+    </view>
+    <!-- 非重复时显示年份选择 -->
+    <view class="lunar-row" wx:if="{{!repeatYearly}}">
+      <picker mode="multiSelector" range="{{lunarYearRange}}" value="{{lunarYearIndex}}" bindchange="onLunarYearChange">
+        <view class="picker">{{selectedLunarYear}}年</view>
+      </picker>
+    </view>
+    <!-- 月日选择 -->
+    <view class="lunar-row">
+      <picker range="{{lunarMonths}}" value="{{lunarMonthIndex}}" bindchange="onLunarMonthChange">
+        <view class="picker">{{lunarMonths[lunarMonthIndex]}}月</view>
+      </picker>
+      <picker range="{{lunarDays}}" value="{{lunarDayIndex}}" bindchange="onLunarDayChange">
+        <view class="picker">{{lunarDays[lunarDayIndex]}}日</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 每年重复开关 -->
+  <view class="form-item">
+    <text class="label">每年重复</text>
+    <switch checked="{{repeatYearly}}" bindchange="onRepeatChange" color="#FF7A45" />
+  </view>
+
+  <view class="form-item">
+    <text class="label">备注</text>
+    <textarea class="textarea" placeholder="备注信息（可选）" value="{{note}}" bindinput="onNoteInput" />
+  </view>
+  <view class="bottom-bar">
+    <button class="save-btn" bindtap="save">保存</button>
+  </view>
+</view>

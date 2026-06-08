@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/function/function",
+    "pages/mine/mine",
+    "pages/function/recipe-home/recipe-home",
+    "pages/function/recipe/recipe",
+    "pages/function/recipe-detail/recipe-detail",
+    "pages/function/random/random",
+    "pages/function/random-history/random-history",
+    "pages/function/recipe-add/recipe-add",
+    "pages/function/my-upload/my-upload",
+    "pages/mine/edit-profile/edit-profile",
+    "pages/menstruation/index",
+    "pages/menstruation/history",
+    "pages/memos/list",
+    "pages/memos/add",
+    "pages/anniversary/list",
+    "pages/anniversary/add",
+    "pages/tools/index",
+    "pages/tools/calculator",
+    "pages/tools/compass",
+    "pages/password/list",
+    "pages/password/edit"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "生活助手",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF9F3"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      { "pagePath": "pages/function/function", "text": "功能页" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

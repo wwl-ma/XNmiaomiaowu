@@ -1,0 +1,37 @@
+<view class="container">
+  <image wx:if="{{detail.imageUrl}}" class="main-img" src="{{detail.imageUrl}}" mode="aspectFill" />
+  <view wx:else class="main-img-placeholder"></view>
+
+  <view class="card">
+    <text class="recipe-name">{{detail.name}}</text>
+    <text class="category-tag">{{detail.categoryName}}</text>
+    <text class="desc" wx:if="{{detail.description}}">{{detail.description}}</text>
+    <button class="action-btn" bindtap="addToTemp">＋ 加入自选</button>
+  </view>
+
+  <view class="card" wx:if="{{detail.storeName}}">
+    <text class="store-name">{{detail.storeName}}</text>
+    <text wx:if="{{detail.storeBrand}}">品牌：{{detail.storeBrand}}</text>
+    <text wx:if="{{detail.storeAddress}}">地址：{{detail.storeAddress}}</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">配料明细</text>
+    <block wx:for="{{detail.ingredients}}" wx:key="name">
+      <view class="row">{{item.name}}<text class="amount">{{item.amount||'适量'}}</text></view>
+    </block>
+    <text wx:if="{{!detail.ingredients||detail.ingredients.length===0}}" class="empty">暂无</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">烹饪步骤</text>
+    <block wx:for="{{detail.steps}}" wx:key="stepOrder">
+      <view class="step-item">
+        <view class="step-num">{{item.stepOrder}}</view>
+        <text>{{item.description}}</text>
+      </view>
+    </block>
+    <text wx:if="{{!detail.steps||detail.steps.length===0}}" class="empty">暂无</text>
+  </view>
+</view>
+<temp-cart-bar id="cartBar" />

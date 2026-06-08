@@ -1,0 +1,7 @@
+.temp-cart-bar { position: fixed; bottom: 50px; left: 0; right: 0; background: #fff; border-radius: 20px 20px 0 0; padding: 12px; box-shadow: 0 -4px 12px rgba(0,0,0,0.06); z-index: 100; }
+.cart-list { white-space: nowrap; }
+.cart-item { display: inline-flex; align-items: center; background: #FFF5F0; border-radius: 12px; padding: 6px 10px; margin-right: 8px; }
+.remove-btn { margin-left: 6px; color: #ff4d4f; }
+.action-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.count { font-size: 15px; color: #666; }
+.confirm-btn { background: #FF7A45; color: #fff; border-radius: 20px; font-size: 14px; padding: 6px 20px; border: none; }

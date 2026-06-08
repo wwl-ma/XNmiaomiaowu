@@ -1,0 +1,26 @@
+<view class="container">
+  <view wx:if="{{anniversaryList.length === 0 && !loading}}" class="empty">暂无纪念日</view>
+
+  <block wx:for="{{anniversaryList}}" wx:key="_id">
+    <view class="card" bindtap="goEdit" data-id="{{item._id}}">
+      <view class="card-left">
+        <text class="title">{{item.title}}</text>
+        <text class="note" wx:if="{{item.note}}">{{item.note}}</text>
+        <text class="date-info">
+          {{item.displayDate}}
+          <text wx:if="{{item.calendarType === 1}}">（阴历）</text>
+        </text>
+      </view>
+      <view class="card-right">
+        <text class="countdown">{{item.countdownText}}</text>
+        <view class="delete-btn" catchtap="deleteItem" data-id="{{item._id}}">🗑️</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view class="fab" bindtap="goAdd">
+    <text class="fab-icon">＋</text>
+  </view>
+</view>

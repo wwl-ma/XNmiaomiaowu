@@ -1,0 +1,9 @@
+.popup-mask { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.4); z-index:200; display:flex; align-items:flex-end; }
+.popup-content { width:100%; background:#fff; border-radius:20px 20px 0 0; padding:24px; }
+.popup-title { font-size:18px; font-weight:bold; text-align:center; margin-bottom:20px; }
+.form-item { margin-bottom:16px; }
+.label { font-size:14px; color:#999; margin-bottom:6px; }
+.picker { background:#F5F5F5; border-radius:10px; padding:10px; }
+.popup-btns { display:flex; gap:12px; margin-top:20px; }
+.btn-cancel { flex:1; background:#F5F5F5; color:#666; border-radius:25px; padding:12px; border:none; }
+.btn-save { flex:1; background:#FF7A45; color:#fff; border-radius:25px; padding:12px; border:none; }

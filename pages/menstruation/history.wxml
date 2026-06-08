@@ -1,0 +1,14 @@
+<view class="container">
+  <block wx:for="{{records}}" wx:key="_id">
+    <view class="card">
+      <view class="date-range">{{item.startDate}} ~ {{item.endDate}}（{{item.duration}}天）</view>
+      <view class="tags">
+        <text class="tag" wx:if="{{item.flow}}">{{item.flow}}</text>
+        <text class="tag" wx:if="{{item.pain}}">{{item.pain}}</text>
+        <text class="tag" wx:for="{{item.symptoms}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="delete-btn" bindtap="deleteRecord" data-id="{{item._id}}">删除</view>
+    </view>
+  </block>
+  <view class="empty" wx:if="{{records.length===0}}">暂无记录</view>
+</view>
